@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0D1B3E">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Radha Naam Jap">
+  <title>Radha Naam Jap</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="session11_styles.css">
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- SIGN-IN SCREEN -->
+  <!-- ══════════════════════════════════════════ -->
+  <div id="signin-screen" class="screen active">
+    <div class="signin-bg">
+      <div class="signin-mandala"></div>
+    </div>
+    <div class="signin-content">
+      <div class="signin-logo">
+        <div class="signin-om">ॐ</div>
+        <h1 class="signin-title">Radha Naam Jap</h1>
+        <p class="signin-subtitle">राधा नाम जप</p>
+      </div>
+      <div class="signin-buttons">
+        <button class="signin-btn signin-apple" onclick="signInApple()">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+          Continue with Apple
+        </button>
+        <button class="signin-btn signin-google" onclick="signInGoogle()">
+          <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+          Continue with Google
+        </button>
+        <button class="signin-btn signin-zoho" onclick="signInZoho()">
+          <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="4" fill="#E42527"/><text x="12" y="16" text-anchor="middle" fill="white" font-size="10" font-weight="bold" font-family="Inter">ZOHO</text></svg>
+          Continue with Zoho
+        </button>
+      </div>
+      <p class="signin-note">Your sadhana data syncs securely across all devices</p>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- MAIN APP -->
+  <!-- ══════════════════════════════════════════ -->
+  <div id="app-screen" class="screen">
+
+    <!-- SYNC PILL -->
+    <div id="sync-pill" class="sync-pill synced">
+      <span class="sync-dot"></span>
+      <span id="sync-text">Synced ✓</span>
+    </div>
+
+    <!-- TAB CONTENT AREA -->
+    <main id="tab-content">
+
+      <!-- ── JAP TAB ── -->
+      <div id="tab-jap" class="tab-panel active">
+
+        <!-- Brahma Muhurta & Sandhya Kal -->
+        <div class="time-windows">
+          <div class="time-window brahma" id="brahma-window">
+            <div class="tw-header">
+              <span class="tw-icon">🌙</span>
+              <span class="tw-label">BRAHMA MUHURTA</span>
+            </div>
+            <div class="tw-times">
+              <div class="tw-row"><span class="tw-key">Start</span><span class="tw-val" id="brahma-start">--:-- --</span></div>
+              <div class="tw-row"><span class="tw-key">End</span><span class="tw-val" id="brahma-end">--:-- --</span></div>
+              <div class="tw-row"><span class="tw-key">Sunrise</span><span class="tw-val" id="sunrise-time">--:-- --</span></div>
+            </div>
+          </div>
+          <div class="time-window sandhya" id="sandhya-window">
+            <div class="tw-header">
+              <span class="tw-icon">🔔</span>
+              <span class="tw-label">SANDHYA KAL</span>
+            </div>
+            <div class="tw-times">
+              <div class="tw-row"><span class="tw-key">Start</span><span class="tw-val" id="sandhya-start">--:-- --</span></div>
+              <div class="tw-row"><span class="tw-key">Sunset</span><span class="tw-val" id="sunset-time">--:-- --</span></div>
+              <div class="tw-row"><span class="tw-key">Ends</span><span class="tw-val" id="sandhya-end">--:-- --</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode Switcher -->
+        <div class="mode-switcher">
+          <button class="mode-pill active" data-mode="radha" onclick="switchMode('radha')">Radha Naam</button>
+          <button class="mode-pill" data-mode="rv" onclick="switchMode('rv')">RV</button>
+          <button class="mode-pill" data-mode="names28" onclick="switchMode('names28')">28 Names</button>
+        </div>
+
+        <!-- Mode Name Display -->
+        <div class="mode-name-display">
+          <div id="mode-name-line1" class="mode-name-l1">রাধানাম</div>
+          <div id="mode-name-line2" class="mode-name-l2"></div>
+        </div>
+
+        <!-- Big Count Display -->
+        <div class="count-display-block">
+          <div class="count-main" id="count-main">0</div>
+          <div class="count-sub-row">
+            <span class="count-malas" id="count-malas">0 malas</span>
+            <span class="count-divider">·</span>
+            <span class="count-session" id="count-session">session: 0</span>
+          </div>
+          <!-- 28 Names specific UI (hidden for other modes) -->
+          <div class="names28-cycle-ui" id="names28-cycle-ui">
+            <div class="names28-cycle-count" id="names28-cycle-count">0 cycles</div>
+            <div class="names28-names-row" id="names28-names-row">
+              <!-- 28 name dots generated by JS -->
+            </div>
+            <div class="names28-progress-label" id="names28-progress-label">Name 0 / 28</div>
+          </div>
+        </div>
+
+        <!-- Timer Row -->
+        <div class="timer-row">
+          <div class="mode-icon-circle" id="mode-icon-circle" data-mode="radha">
+            <span id="mode-icon-letter">রা</span>
+          </div>
+          <div class="timer-block">
+            <div class="timer-display" id="timer-display">00:00:00</div>
+            <div class="timer-today">Today's Jap Time: <span id="timer-today-val">00:00:00</span></div>
+          </div>
+          <button class="pause-btn" id="pause-btn" onclick="togglePause()">
+            <span id="pause-icon">⏸</span> <span id="pause-label">Pause</span>
+          </button>
+        </div>
+
+        <!-- Mala Beads Row -->
+        <div class="mala-beads-row">
+          <div class="beads-blue" id="beads-blue"></div>
+          <div class="beads-label" id="jap-count-center">0</div>
+          <div class="beads-gold" id="beads-gold"></div>
+        </div>
+
+        <!-- Mala Complete Overlay (JS triggered) -->
+        <div class="mala-complete-overlay" id="mala-complete-overlay">
+          <div class="mala-complete-inner">
+            <div class="mala-complete-om" id="mala-complete-symbol"></div>
+            <div class="mala-complete-text" id="mala-complete-text">Mala Complete!</div>
+            <div class="mala-complete-count" id="mala-complete-count"></div>
+          </div>
+        </div>
+
+        <!-- Daily / Lifetime Cards -->
+        <div class="progress-cards">
+          <div class="prog-card">
+            <div class="prog-card-header">
+              <span class="prog-label">DAILY</span>
+              <span class="prog-pct" id="daily-pct">0%</span>
+            </div>
+            <div class="prog-bar-track">
+              <div class="prog-bar-fill daily-fill" id="daily-bar" style="width:0%"></div>
+            </div>
+            <div class="prog-card-footer">
+              <span id="daily-fraction">0 / —</span>
+              <span id="daily-malas">0 malas done</span>
+            </div>
+          </div>
+          <div class="prog-card">
+            <div class="prog-card-header">
+              <span class="prog-label">LIFETIME</span>
+              <span class="prog-pct" id="lifetime-pct">0%</span>
+            </div>
+            <div class="prog-bar-track">
+              <div class="prog-bar-fill lifetime-fill" id="lifetime-bar" style="width:0%"></div>
+            </div>
+            <div class="prog-card-footer">
+              <span id="lifetime-fraction">0 / —</span>
+              <span id="lifetime-malas">0 malas done</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAP ZONE -->
+        <div class="tap-zone" id="tap-zone" onclick="handleTap()">
+          <div class="tap-ripple" id="tap-ripple"></div>
+        </div>
+
+        <!-- Undo Button (always visible) -->
+        <button class="undo-btn" id="undo-btn" onclick="handleUndo()">↩ Undo</button>
+
+      </div><!-- end tab-jap -->
+
+      <!-- ── CALENDAR TAB ── -->
+      <div id="tab-calendar" class="tab-panel">
+
+        <!-- Mode toggle -->
+        <div class="cal-mode-row">
+          <button class="cal-mode-btn active" data-calmode="radha"   onclick="calSetMode('radha')">Radha Naam</button>
+          <button class="cal-mode-btn"        data-calmode="rv"      onclick="calSetMode('rv')">RV</button>
+          <button class="cal-mode-btn"        data-calmode="names28" onclick="calSetMode('names28')">28 Names</button>
+        </div>
+
+        <!-- Month nav -->
+        <div class="cal-month-nav">
+          <button class="cal-nav-btn" onclick="calShiftMonth(-1)">‹</button>
+          <div class="cal-month-label" id="cal-month-label">—</div>
+          <button class="cal-nav-btn" onclick="calShiftMonth(+1)">›</button>
+        </div>
+
+        <!-- Weekday headers -->
+        <div class="cal-weekdays">
+          <span>Sun</span><span>Mon</span><span>Tue</span>
+          <span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+        </div>
+
+        <!-- Heatmap grid -->
+        <div class="cal-grid" id="cal-grid"></div>
+
+        <!-- Streak cards -->
+        <div class="cal-streak-row">
+          <div class="cal-streak-card">
+            <div class="cal-streak-val" id="cal-streak-cur">0</div>
+            <div class="cal-streak-lbl">Current Streak</div>
+          </div>
+          <div class="cal-streak-card">
+            <div class="cal-streak-val" id="cal-streak-best">0</div>
+            <div class="cal-streak-lbl">Best Streak</div>
+          </div>
+          <div class="cal-streak-card">
+            <div class="cal-streak-val" id="cal-active-days">0</div>
+            <div class="cal-streak-lbl">Active Days</div>
+          </div>
+        </div>
+
+      </div><!-- end tab-calendar -->
+
+      <!-- ── DAY DETAIL BOTTOM SHEET ── -->
+      <div class="sheet-overlay" id="day-sheet-overlay" onclick="closeDaySheet()"></div>
+      <div class="bottom-sheet" id="day-sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+          <div class="sheet-title" id="sheet-date-title">—</div>
+          <button class="sheet-edit-btn" id="sheet-edit-btn" onclick="openDayEditor()">Edit ✏️</button>
+        </div>
+        <div class="sheet-body" id="sheet-body">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+
+      <!-- ── DAY EDITOR SHEET ── -->
+      <div class="sheet-overlay" id="editor-sheet-overlay" onclick="closeDayEditor()"></div>
+      <div class="bottom-sheet editor-sheet" id="editor-sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+          <div class="sheet-title" id="editor-date-title">Edit Day</div>
+          <button class="sheet-close-btn" onclick="closeDayEditor()">✕</button>
+        </div>
+        <div class="sheet-body" id="editor-body">
+          <!-- Filled by JS -->
+        </div>
+        <div class="editor-reason-row">
+          <label class="editor-label">Reason / Note</label>
+          <input type="text" class="editor-reason-input" id="editor-reason" placeholder="e.g. Missed morning jap, corrected count…">
+        </div>
+        <div class="editor-actions">
+          <button class="editor-save-btn" onclick="saveDayEdit()">Save Changes</button>
+        </div>
+      </div>
+
+
+      <!-- ── STOTRAM TAB ── -->
+      <div id="tab-stotram" class="tab-panel">
+        <!-- Content rendered by stotramInit() / stotramRenderLibrary() -->
+        <div class="stotram-loading">স্তোত্রাম লোড হচ্ছে…</div>
+      </div>
+
+      <!-- ── SADHANA TAB ── -->
+      <div id="tab-sadhana" class="tab-panel">
+
+        <!-- Sub-tab bar -->
+        <div class="sadhana-subtabs">
+          <button class="sadhana-stab active" data-stab="sankalpa"  onclick="sadhanaSwitchTab('sankalpa')">সংকল্প</button>
+          <button class="sadhana-stab"        data-stab="brahmacharya" onclick="sadhanaSwitchTab('brahmacharya')">ব্রহ্মচর্য</button>
+          <button class="sadhana-stab"        data-stab="milestones"   onclick="sadhanaSwitchTab('milestones')">মাইলস্টোন</button>
+          <button class="sadhana-stab"        data-stab="stats"        onclick="sadhanaSwitchTab('stats')">পরিসংখ্যান</button>
+        </div>
+
+        <!-- Sankalpa sub-tab -->
+        <div id="sadhana-panel-sankalpa" class="sadhana-panel active">
+          <!-- rendered by JS -->
+          <div class="sankalpa-loading">লোড হচ্ছে…</div>
+        </div>
+
+        <!-- Brahmacharya sub-tab (Session 9) -->
+        <div id="sadhana-panel-brahmacharya" class="sadhana-panel">
+          <!-- rendered by brahmacharya_render() in app.js -->
+          <div class="bc-loading">লোড হচ্ছে…</div>
+        </div>
+
+        <!-- Milestones sub-tab (Session 10) -->
+        <div id="sadhana-panel-milestones" class="sadhana-panel">
+          <div class="coming-soon">🏅 মাইলস্টোন — Session 10-এ আসছে</div>
+        </div>
+
+        <!-- Stats sub-tab (Session 10) -->
+        <div id="sadhana-panel-stats" class="sadhana-panel">
+          <div class="coming-soon">📊 পরিসংখ্যান — Session 10-এ আসছে</div>
+        </div>
+
+      </div>
+
+      <!-- ── SETTINGS TAB ── -->
+      <div id="tab-settings" class="tab-panel">
+        <div class="tab-header"><h2>Settings</h2></div>
+
+        <div class="settings-section">
+          <div class="settings-section-title">Account</div>
+          <div class="settings-account-card">
+            <div class="account-avatar" id="account-avatar">🙏</div>
+            <div class="account-info">
+              <div class="account-name" id="account-name">Not signed in</div>
+              <div class="account-email" id="account-email">—</div>
+            </div>
+            <button class="signout-btn" onclick="handleSignOut()">Sign Out</button>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <div class="settings-section-title">Display</div>
+          <div class="settings-row">
+            <span class="settings-label">Script</span>
+            <div class="settings-toggle-group">
+              <button class="stoggle active" data-script="bengali" onclick="setScript('bengali')">বাংলা</button>
+              <button class="stoggle" data-script="hindi" onclick="setScript('hindi')">हिन्दी</button>
+            </div>
+          </div>
+          <div class="settings-row">
+            <span class="settings-label">Keep Screen On</span>
+            <label class="toggle-switch">
+              <input type="checkbox" id="toggle-screen-on" onchange="toggleScreenOn(this.checked)">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <div class="settings-section-title">Counter</div>
+          <div class="settings-row">
+            <span class="settings-label">Vibration</span>
+            <label class="toggle-switch">
+              <input type="checkbox" id="toggle-vibration" checked onchange="App.S.settings.vibration = this.checked; App.save()">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="settings-row">
+            <span class="settings-label">Sound</span>
+            <label class="toggle-switch">
+              <input type="checkbox" id="toggle-sound" checked onchange="App.S.settings.sound = this.checked; App.save()">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="settings-row">
+            <span class="settings-label">Auto-pause delay</span>
+            <div class="settings-slider-wrap">
+              <input type="range" min="3" max="15" value="6" id="autopause-slider" oninput="updateAutoPause(this.value)">
+              <span id="autopause-val">6s</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <div class="settings-section-title">Daily Targets</div>
+          <div class="settings-row">
+            <span class="settings-label">Radha Naam</span>
+            <input type="number" class="settings-input" id="target-daily-radha" placeholder="e.g. 1188" onchange="saveTarget('daily','radha',this.value)">
+          </div>
+          <div class="settings-row">
+            <span class="settings-label">RV</span>
+            <input type="number" class="settings-input" id="target-daily-rv" placeholder="e.g. 1188" onchange="saveTarget('daily','rv',this.value)">
+          </div>
+          <div class="settings-row">
+            <span class="settings-label">28 Names (cycles)</span>
+            <input type="number" class="settings-input" id="target-daily-names28" placeholder="e.g. 3" onchange="saveTarget('daily','names28',this.value)">
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <div class="settings-section-title">Lifetime Targets</div>
+          <div class="settings-row">
+            <span class="settings-label">Radha Naam</span>
+            <input type="number" class="settings-input" id="target-lifetime-radha" placeholder="e.g. 1000000" onchange="saveTarget('lifetime','radha',this.value)">
+          </div>
+          <div class="settings-row">
+            <span class="settings-label">RV</span>
+            <input type="number" class="settings-input" id="target-lifetime-rv" placeholder="e.g. 1000000" onchange="saveTarget('lifetime','rv',this.value)">
+          </div>
+          <div class="settings-row">
+            <span class="settings-label">28 Names (cycles)</span>
+            <input type="number" class="settings-input" id="target-lifetime-names28" placeholder="e.g. 10000" onchange="saveTarget('lifetime','names28',this.value)">
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <div class="settings-section-title">Mala Size</div>
+          <div class="settings-row">
+            <span class="settings-label">Radha Naam</span>
+            <input type="number" class="settings-input" id="mala-radha" value="108" onchange="saveMalaSize('radha',this.value)">
+          </div>
+          <div class="settings-row">
+            <span class="settings-label">RV</span>
+            <input type="number" class="settings-input" id="mala-rv" value="108" onchange="saveMalaSize('rv',this.value)">
+          </div>
+          <div class="settings-row">
+            <span class="settings-label">28 Names</span>
+            <span class="settings-note">28 names = 1 cycle (fixed)</span>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <div class="settings-section-title">Backup &amp; Sync</div>
+          <div class="settings-row">
+            <span class="settings-label">Force Sync Now</span>
+            <button class="share-btn" onclick="forceSyncNow()">Sync ↻</button>
+          </div>
+          <div class="settings-row">
+            <span class="settings-label">Local Export</span>
+            <button class="share-btn" onclick="exportLocalJSON()">Export JSON 💾</button>
+          </div>
+          <div class="settings-row">
+            <span class="settings-label">Local Import</span>
+            <button class="share-btn" onclick="document.getElementById('import-file').click()">Import JSON 📂</button>
+            <input type="file" id="import-file" accept=".json" style="display:none" onchange="importLocalJSON(this)">
+          </div>
+        </div>
+
+
+          <div class="settings-row">
+            <span class="settings-label">Share App</span>
+            <button class="share-btn" onclick="shareApp()">Share Link 🔗</button>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <div class="settings-section-title">About</div>
+          <div class="settings-row">
+            <span class="settings-label">Version</span>
+            <span class="settings-note">1.0.0</span>
+          </div>
+        </div>
+
+      </div><!-- end tab-settings -->
+
+    </main>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav" id="bottom-nav">
+      <button class="nav-btn active" data-tab="jap" onclick="switchTab('jap')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        <span>Jap</span>
+      </button>
+      <button class="nav-btn" data-tab="calendar" onclick="switchTab('calendar')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span>Calendar</span>
+      </button>
+      <button class="nav-btn" data-tab="stotram" onclick="switchTab('stotram')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+        <span>Stotram</span>
+      </button>
+      <button class="nav-btn" data-tab="sadhana" onclick="switchTab('sadhana')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8 2 5 5 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-4-3-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        <span>Sadhana</span>
+      </button>
+      <button class="nav-btn" data-tab="settings" onclick="switchTab('settings')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <span>Settings</span>
+      </button>
+    </nav>
+
+  </div><!-- end app-screen -->
+
+  <!-- TOAST -->
+  <div id="toast" class="toast"></div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- FIREBASE CONFIG — paste your config here  -->
+  <!-- ══════════════════════════════════════════ -->
+  <script>
+    // ▼▼▼ PASTE YOUR FIREBASE CONFIG OBJECT HERE ▼▼▼
+    window.FIREBASE_CONFIG = {
+      apiKey:            "YOUR_API_KEY",
+      authDomain:        "YOUR_PROJECT.firebaseapp.com",
+      projectId:         "YOUR_PROJECT_ID",
+      storageBucket:     "YOUR_PROJECT.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId:             "YOUR_APP_ID"
+    };
+    // ▲▲▲ PASTE YOUR FIREBASE CONFIG OBJECT HERE ▲▲▲
+
+    // ▼▼▼ ZOHO OAuth — fill in your Zoho client details ▼▼▼
+    window.ZOHO_CLIENT_ID    = "YOUR_ZOHO_CLIENT_ID";
+    window.ZOHO_REDIRECT_URI = window.location.origin + "/zoho-callback.html";
+    // ▲▲▲ ZOHO OAuth — fill in your Zoho client details ▲▲▲
+  </script>
+
+  <!-- Firebase SDKs (modular compat layer — no build tools needed) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <script src="app.js"></script>
+  <script src="session10_engine.js"></script>
+  <script src="sankalpa_engine.js"></script>
+  <script src="stotram_engine.js"></script>
+  <script src="session11_engine.js"></script>
+  <script src="session12_engine.js"></script>
+  <script src="session13_engine.js"></script>
+</body>
+</html>
